@@ -7,17 +7,15 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "cap:sync": "npm run build && npx cap sync ios"
+    "cap:sync": "npm run ios:sync",
+    "ios:sync": "npm run build && rm -rf ios/App/App/public && mkdir -p ios/App/App/public && cp -r dist/* ios/App/App/public/"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.7.2",
-    "@capacitor/ios": "^8.7.2",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vite-plugin-singlefile": "^2.3.4"
   },
   "dependencies": {
-    "@capacitor/core": "^8.7.2",
     "@gba-kit/gba-browser": "^0.9.0",
     "@gba-kit/gba-emulator": "^0.9.0",
     "fflate": "^0.8.4"

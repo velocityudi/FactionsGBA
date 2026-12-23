@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-ios-ipa:
-    name: Build POCKET·GBA (.ipa)
+    name: Build FactionsGBA (.ipa)
     runs-on: macos-latest
 
     steps:
@@ -23,19 +23,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build web bundle & sync Capacitor iOS
-        run: |
-          npm run build
-          npx cap sync ios
+      - name: Build web bundle & copy into iOS app
+        run: npm run ios:sync
 
       - name: Build unsigned iPadOS/iOS app bundle
         working-directory: ios/App
         run: |
           xcodebuild \
             -project App.xcodeproj \
-            -scheme App \
+            -target App \
             -configuration Release \
-            -destination 'generic/platform=iOS' \
+            -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
@@ -48,7 +46,9 @@ jobs:
         run: |
           rm -rf Payload FactionsGBA-unsigned.ipa
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          APP_PATH=$(find build -name "App.app" -type d | head -n 1)
+          echo "Found app bundle: $APP_PATH"
+          cp -r "$APP_PATH" Payload/
           zip -r -9 FactionsGBA-unsigned.ipa Payload
           ls -lh FactionsGBA-unsigned.ipa
 
