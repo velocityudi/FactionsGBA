@@ -1,0 +1,236 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POCKET·GBA — SmarterPhone Two-Tone LCD Design Tokens
+   Calm, minimalist 90s phone/organizer aesthetic with 8 authentic colorways
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Fonts — SmarterPhone pixel display + crisp monospace body + digital LCD numerals */
+  --font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --font-lcd: 'VT323', 'Courier New', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Live SmarterPhone user adjustments (set via JS sliders) */
+  --lcd-tint-hue: 0deg;
+  --lcd-contrast: 1;
+
+  /* Classic (Default) — warm light sage-gray two-tone LCD */
+  --bg: #d9ded2;
+  --bg-deep: #c5cbbd;
+  --surface: #e3e7dc;
+  --surface-alt: #cfd5c6;
+  --ink: #1b2117;
+  --ink-soft: #434d3c;
+  --ink-muted: #66715d;
+  --line: rgba(27, 33, 23, 0.24);
+  --line-strong: #1b2117;
+  --accent: #1b2117;
+  --accent-ink: #e3e7dc;
+  --danger: #8c261c;
+  --danger-bg: rgba(140, 38, 28, 0.14);
+  --bezel: #2a3026;
+  --bezel-rim: #40483a;
+  --bezel-ink: #c6cec0;
+  --dot-color: rgba(27, 33, 23, 0.055);
+  --shadow: rgba(27, 33, 23, 0.85);
+  --led-on: #5f9e3f;
+  --led-ff: #d98218;
+  --shimmer-a: rgba(27, 33, 23, 0.08);
+  --shimmer-b: rgba(27, 33, 23, 0.22);
+  --heart-fill: #1b2117;
+
+  /* Radii & Spacing — crisp square-pixel organizer feel */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --border-w: 2px;
+}
+
+/* Dark — calm inverted LCD slate */
+[data-theme='dark'] {
+  --bg: #161a14;
+  --bg-deep: #0e110c;
+  --surface: #1e241b;
+  --surface-alt: #262e22;
+  --ink: #d9e0d1;
+  --ink-soft: #b2bba7;
+  --ink-muted: #7f8a75;
+  --line: rgba(217, 224, 209, 0.2);
+  --line-strong: #d9e0d1;
+  --accent: #d9e0d1;
+  --accent-ink: #161a14;
+  --danger: #e26d5c;
+  --danger-bg: rgba(226, 109, 92, 0.18);
+  --bezel: #0b0e0a;
+  --bezel-rim: #2d3529;
+  --bezel-ink: #9aa592;
+  --dot-color: rgba(217, 224, 209, 0.045);
+  --shadow: rgba(0, 0, 0, 0.72);
+  --led-on: #7cc957;
+  --led-ff: #f0a13a;
+  --shimmer-a: rgba(217, 224, 209, 0.07);
+  --shimmer-b: rgba(217, 224, 209, 0.2);
+  --heart-fill: #d9e0d1;
+}
+
+/* Pea Green — iconic 90s handheld pea-green reflective LCD */
+[data-theme='pea'] {
+  --bg: #aec093;
+  --bg-deep: #96aa79;
+  --surface: #b9ca9f;
+  --surface-alt: #9db180;
+  --ink: #1b2810;
+  --ink-soft: #2e401d;
+  --ink-muted: #4c6234;
+  --line: rgba(27, 40, 16, 0.26);
+  --line-strong: #1b2810;
+  --accent: #1b2810;
+  --accent-ink: #b9ca9f;
+  --danger: #692211;
+  --danger-bg: rgba(105, 34, 17, 0.16);
+  --bezel: #27321d;
+  --bezel-rim: #415032;
+  --bezel-ink: #b4c799;
+  --dot-color: rgba(27, 40, 16, 0.075);
+  --shadow: rgba(27, 40, 16, 0.85);
+  --led-on: #70bd2b;
+  --led-ff: #c8860f;
+  --shimmer-a: rgba(27, 40, 16, 0.08);
+  --shimmer-b: rgba(27, 40, 16, 0.25);
+  --heart-fill: #1b2810;
+}
+
+/* Paper — crisp e-reader monochrome */
+[data-theme='paper'] {
+  --bg: #eeebe4;
+  --bg-deep: #dcd7cc;
+  --surface: #f7f5f0;
+  --surface-alt: #e4e0d7;
+  --ink: #161614;
+  --ink-soft: #3f3e3a;
+  --ink-muted: #6e6c65;
+  --line: rgba(22, 22, 20, 0.22);
+  --line-strong: #161614;
+  --accent: #161614;
+  --accent-ink: #f7f5f0;
+  --danger: #942318;
+  --danger-bg: rgba(148, 35, 24, 0.12);
+  --bezel: #20201d;
+  --bezel-rim: #3d3d38;
+  --bezel-ink: #d5d2ca;
+  --dot-color: rgba(22, 22, 20, 0.045);
+  --shadow: rgba(22, 22, 20, 0.85);
+  --led-on: #4b8a34;
+  --led-ff: #c97312;
+  --shimmer-a: rgba(22, 22, 20, 0.06);
+  --shimmer-b: rgba(22, 22, 20, 0.18);
+  --heart-fill: #161614;
+}
+
+/* Amber — warm amber phosphor pixels on deep black */
+[data-theme='amber'] {
+  --bg: #140f08;
+  --bg-deep: #0b0804;
+  --surface: #1e160c;
+  --surface-alt: #281e11;
+  --ink: #f3ab32;
+  --ink-soft: #c98a22;
+  --ink-muted: #8a5f19;
+  --line: rgba(243, 171, 50, 0.26);
+  --line-strong: #f3ab32;
+  --accent: #f3ab32;
+  --accent-ink: #140f08;
+  --danger: #ff6e4a;
+  --danger-bg: rgba(255, 110, 74, 0.18);
+  --bezel: #090602;
+  --bezel-rim: #3b2a14;
+  --bezel-ink: #b98223;
+  --dot-color: rgba(243, 171, 50, 0.055);
+  --shadow: rgba(0, 0, 0, 0.82);
+  --led-on: #f3ab32;
+  --led-ff: #ff6e4a;
+  --shimmer-a: rgba(243, 171, 50, 0.08);
+  --shimmer-b: rgba(243, 171, 50, 0.25);
+  --heart-fill: #f3ab32;
+}
+
+/* Backlight — classic Indiglo blue-green digital watch glow */
+[data-theme='backlight'] {
+  --bg: #88cfc3;
+  --bg-deep: #70b8ac;
+  --surface: #99dad0;
+  --surface-alt: #7ac2b6;
+  --ink: #0c2625;
+  --ink-soft: #1b4240;
+  --ink-muted: #32605d;
+  --line: rgba(12, 38, 37, 0.26);
+  --line-strong: #0c2625;
+  --accent: #0c2625;
+  --accent-ink: #99dad0;
+  --danger: #7c2419;
+  --danger-bg: rgba(124, 36, 25, 0.15);
+  --bezel: #102a29;
+  --bezel-rim: #244b49;
+  --bezel-ink: #88cfc3;
+  --dot-color: rgba(12, 38, 37, 0.07);
+  --shadow: rgba(12, 38, 37, 0.84);
+  --led-on: #3ee2c7;
+  --led-ff: #f2aa2c;
+  --shimmer-a: rgba(12, 38, 37, 0.08);
+  --shimmer-b: rgba(12, 38, 37, 0.22);
+  --heart-fill: #0c2625;
+}
+
+/* Terminal — classic phosphor green on charcoal black */
+[data-theme='terminal'] {
+  --bg: #0b120b;
+  --bg-deep: #050905;
+  --surface: #111c11;
+  --surface-alt: #182718;
+  --ink: #57ef67;
+  --ink-soft: #3bb849;
+  --ink-muted: #287c32;
+  --line: rgba(87, 239, 103, 0.26);
+  --line-strong: #57ef67;
+  --accent: #57ef67;
+  --accent-ink: #0b120b;
+  --danger: #ff6961;
+  --danger-bg: rgba(255, 105, 97, 0.18);
+  --bezel: #040704;
+  --bezel-rim: #214021;
+  --bezel-ink: #47c955;
+  --dot-color: rgba(87, 239, 103, 0.05);
+  --shadow: rgba(0, 0, 0, 0.86);
+  --led-on: #57ef67;
+  --led-ff: #f2c94c;
+  --shimmer-a: rgba(87, 239, 103, 0.08);
+  --shimmer-b: rgba(87, 239, 103, 0.24);
+  --heart-fill: #57ef67;
+}
+
+/* Ice — cool blue-white handheld PDA LCD */
+[data-theme='ice'] {
+  --bg: #dbe6ec;
+  --bg-deep: #c4d3dc;
+  --surface: #e8f0f4;
+  --surface-alt: #cddbe3;
+  --ink: #13232f;
+  --ink-soft: #334a5b;
+  --ink-muted: #587184;
+  --line: rgba(19, 35, 47, 0.22);
+  --line-strong: #13232f;
+  --accent: #13232f;
+  --accent-ink: #e8f0f4;
+  --danger: #9c2b23;
+  --danger-bg: rgba(156, 43, 35, 0.13);
+  --bezel: #1a2833;
+  --bezel-rim: #354b5c;
+  --bezel-ink: #c6d6e0;
+  --dot-color: rgba(19, 35, 47, 0.05);
+  --shadow: rgba(19, 35, 47, 0.85);
+  --led-on: #34a87e;
+  --led-ff: #d6851c;
+  --shimmer-a: rgba(19, 35, 47, 0.07);
+  --shimmer-b: rgba(19, 35, 47, 0.2);
+  --heart-fill: #13232f;
+}

@@ -1,0 +1,60 @@
+name: Build iPad IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-ios-ipa:
+    name: Build POCKET·GBA (.ipa)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web bundle & sync Capacitor iOS
+        run: |
+          npm run build
+          npx cap sync ios
+
+      - name: Build unsigned iPadOS/iOS app bundle
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            clean build
+
+      - name: Package unsigned .ipa
+        working-directory: ios/App
+        run: |
+          rm -rf Payload FactionsGBA-unsigned.ipa
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r -9 FactionsGBA-unsigned.ipa Payload
+          ls -lh FactionsGBA-unsigned.ipa
+
+      - name: Upload FactionsGBA-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FactionsGBA-unsigned-ipa
+          path: ios/App/FactionsGBA-unsigned.ipa
+          retention-days: 30

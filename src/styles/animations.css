@@ -1,0 +1,717 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POCKET·GBA — Tactile Micro-Animations (All 10 Crafted With Purpose)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 1. TOGGLE SQUASH — Knob stretches as it slides, then lands crisp/round */
+.lcd-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 26px;
+  padding: 3px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 220ms ease;
+}
+
+.lcd-toggle[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.lcd-toggle__knob {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(0) scaleX(1) scaleY(1);
+  transform-origin: center;
+  will-change: transform;
+  transition: background-color 180ms ease;
+}
+
+.lcd-toggle[aria-checked='true'] .lcd-toggle__knob {
+  background: var(--accent-ink);
+  transform: translateX(22px) scaleX(1) scaleY(1);
+}
+
+.lcd-toggle.is-squashing-on .lcd-toggle__knob {
+  animation: toggle-squash-on 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lcd-toggle.is-squashing-off .lcd-toggle__knob {
+  animation: toggle-squash-off 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toggle-squash-on {
+  0% {
+    transform: translateX(0) scaleX(1) scaleY(1);
+  }
+  32% {
+    transform: translateX(8px) scaleX(1.52) scaleY(0.76);
+  }
+  65% {
+    transform: translateX(24px) scaleX(0.86) scaleY(1.12);
+  }
+  84% {
+    transform: translateX(21px) scaleX(1.06) scaleY(0.96);
+  }
+  100% {
+    transform: translateX(22px) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes toggle-squash-off {
+  0% {
+    transform: translateX(22px) scaleX(1) scaleY(1);
+  }
+  32% {
+    transform: translateX(13px) scaleX(1.52) scaleY(0.76);
+  }
+  65% {
+    transform: translateX(-2px) scaleX(0.86) scaleY(1.12);
+  }
+  84% {
+    transform: translateX(1px) scaleX(1.06) scaleY(0.96);
+  }
+  100% {
+    transform: translateX(0) scaleX(1) scaleY(1);
+  }
+}
+
+/* 2. HOLD TO CONFIRM — Press & hold fills; let go early and it drains back */
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 11px;
+  border: var(--border-w) solid var(--danger);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--danger);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 120ms ease, transform 90ms ease;
+}
+
+.hold-btn__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--danger);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hold-btn__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 160ms ease;
+}
+
+.hold-btn.is-holding {
+  transform: scale(0.97);
+}
+
+.hold-btn.is-holding .hold-btn__label,
+.hold-btn.is-confirmed .hold-btn__label {
+  color: #fff;
+}
+
+.hold-btn.is-confirmed {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
+/* 3. MAGNETIC BUTTON — Frame leans toward cursor, label leans further */
+.magnetic-btn {
+  position: relative;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    background-color 140ms ease;
+}
+
+.magnetic-btn.is-magnet-active {
+  transition: transform 70ms linear, box-shadow 160ms ease, background-color 140ms ease;
+}
+
+.magnetic-btn .mag-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  will-change: transform;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.magnetic-btn.is-magnet-active .mag-label {
+  transition: transform 70ms linear;
+}
+
+/* 4. TAB PILL GLIDE — Leading edge moves first, trailing edge catches up */
+.pill-track {
+  position: relative;
+  display: grid;
+  align-items: stretch;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  padding: 2px;
+  isolation: isolate;
+}
+
+.pill-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  border-radius: var(--radius-xs);
+  z-index: 0;
+  pointer-events: none;
+  will-change: left, right;
+  /* Dual-edge timing is dynamically assigned by JS based on travel direction */
+}
+
+.pill-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.pill-item.is-active {
+  color: var(--accent-ink);
+}
+
+/* 5. SKELETON HANDOFF — The shimmer wave itself reveals the real content */
+.skeleton-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-stage__real {
+  position: relative;
+  z-index: 1;
+}
+
+.skeleton-stage.is-handing-off .skeleton-stage__real {
+  animation: skel-reveal-clip 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.skeleton-stage__shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 10px,
+      var(--shimmer-a) 10px,
+      var(--shimmer-a) 11px
+    ),
+    var(--surface-alt);
+}
+
+.skeleton-stage__shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  width: 48%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    var(--shimmer-b) 48%,
+    rgba(255, 255, 255, 0.25) 54%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+}
+
+.skeleton-stage.is-handing-off .skeleton-stage__shimmer {
+  opacity: 1;
+  animation: skel-wipe-out 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.skeleton-stage.is-handing-off .skeleton-stage__shimmer::after {
+  animation: skel-wave-sweep 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes skel-reveal-clip {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.35;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes skel-wipe-out {
+  0% {
+    clip-path: inset(0 0 0 0%);
+    opacity: 1;
+  }
+  92% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+  }
+}
+
+@keyframes skel-wave-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* 6. BUTTON TO PROGRESS — Morphs into inline progress bar, then back */
+.prog-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 112px;
+  height: 36px;
+  padding: 0 14px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    height 260ms cubic-bezier(0.34, 1.32, 0.64, 1),
+    border-radius 240ms ease,
+    background-color 200ms ease,
+    color 180ms ease,
+    min-width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 240ms ease,
+    transform 100ms ease;
+}
+
+.prog-btn:active:not(.is-busy) {
+  transform: translate(1px, 1px);
+}
+
+.prog-btn__bar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 90ms linear;
+}
+
+.prog-btn__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: opacity 150ms ease, transform 180ms ease;
+}
+
+.prog-btn.is-busy {
+  background: var(--surface-alt);
+  color: var(--ink);
+  height: 16px;
+  border-radius: 999px;
+  padding: 0 6px;
+  cursor: wait;
+  box-shadow: none !important;
+}
+
+.prog-btn.is-busy .prog-btn__content {
+  font-size: 9px;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.prog-btn.is-done {
+  background: var(--ink);
+  color: var(--surface);
+  height: 36px;
+  border-radius: var(--radius-xs);
+}
+
+.prog-btn.is-done .prog-btn__bar {
+  transform: scaleX(1);
+}
+
+.prog-btn__pct {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-lcd);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.prog-btn.is-busy .prog-btn__pct {
+  opacity: 1;
+}
+
+/* 7. ORIGIN-AWARE MENU — Grows directly from the clicked button */
+.origin-menu {
+  position: fixed;
+  z-index: 1200;
+  min-width: 196px;
+  padding: 5px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow);
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.28);
+  pointer-events: none;
+  transition:
+    transform 240ms cubic-bezier(0.2, 1.18, 0.36, 1),
+    opacity 160ms ease;
+}
+
+.origin-menu.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.origin-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.origin-menu__item:hover,
+.origin-menu__item:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+  outline: none;
+}
+
+.origin-menu__item__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.origin-menu__kbd {
+  font-family: var(--font-lcd);
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.origin-menu__sep {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 2px;
+}
+
+/* 8. SEARCH EXPAND — Icon unrolls into field and slides siblings aside */
+.search-expand {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  width: 36px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  overflow: hidden;
+  transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+  flex-shrink: 0;
+}
+
+.search-expand.is-open {
+  width: 230px;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.search-expand__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.search-expand__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 0 4px 0 2px;
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition: opacity 200ms ease 60ms, transform 240ms cubic-bezier(0.22, 1, 0.36, 1) 50ms;
+}
+
+.search-expand__input:focus {
+  outline: none;
+}
+
+.search-expand__input::placeholder {
+  color: var(--ink-muted);
+}
+
+.search-expand.is-open .search-expand__input {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.search-expand__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.search-expand.is-open.has-value .search-expand__clear {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 9. VELOCITY TILT — Draggable quick-control bubble swings with drag speed */
+.float-bubble {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transform-origin: 50% 18%;
+  will-change: transform;
+}
+
+.float-bubble.is-dragging {
+  cursor: grabbing;
+  box-shadow: 6px 8px 0 var(--shadow);
+}
+
+.float-bubble.is-turbo {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.float-bubble__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--led-on);
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.float-bubble.is-turbo .float-bubble__dot {
+  background: var(--led-ff);
+  animation: led-pulse 480ms steps(2, end) infinite;
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* 10. LIQUID HEART — Fills like a glass, sloshes, then settles */
+.liquid-heart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
+.liquid-heart:hover {
+  background: var(--surface-alt);
+}
+
+.liquid-heart:active {
+  transform: scale(0.9);
+}
+
+.liquid-heart svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+}
+
+.liquid-heart__wave {
+  transform-origin: 12px 12px;
+  transition: transform 280ms ease;
+}
+
+.liquid-heart.is-filled .liquid-heart__liquid {
+  transform: translateY(0);
+}
+
+.liquid-heart:not(.is-filled) .liquid-heart__liquid {
+  transform: translateY(24px);
+}
+
+.liquid-heart__liquid {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-heart.is-sloshing svg {
+  animation: heart-pop 460ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.liquid-heart.is-sloshing .liquid-heart__wave {
+  animation: heart-slosh 860ms cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.22, 0.88); }
+  55% { transform: scale(0.94, 1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heart-slosh {
+  0%   { transform: translateX(-18px) rotate(-14deg); }
+  22%  { transform: translateX(0px) rotate(11deg); }
+  45%  { transform: translateX(-10px) rotate(-8deg); }
+  68%  { transform: translateX(-3px) rotate(4deg); }
+  85%  { transform: translateX(-6px) rotate(-1.5deg); }
+  100% { transform: translateX(-6px) rotate(0deg); }
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .lcd-toggle.is-squashing-on .lcd-toggle__knob,
+  .lcd-toggle.is-squashing-off .lcd-toggle__knob,
+  .skeleton-stage.is-handing-off .skeleton-stage__real,
+  .skeleton-stage.is-handing-off .skeleton-stage__shimmer,
+  .skeleton-stage.is-handing-off .skeleton-stage__shimmer::after,
+  .liquid-heart.is-sloshing svg,
+  .liquid-heart.is-sloshing .liquid-heart__wave,
+  .float-bubble.is-turbo .float-bubble__dot {
+    animation: none !important;
+  }
+  .pill-thumb,
+  .prog-btn,
+  .origin-menu,
+  .search-expand,
+  .magnetic-btn,
+  .magnetic-btn .mag-label,
+  .liquid-heart__liquid {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1308 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POCKET·GBA — SmarterPhone Retro Handset Layout & Components
+   Strictly Game Boy Advance · Calm two-tone LCD aesthetic
+   ═══════════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Global subtle LCD dot-matrix paper texture & live SmarterPhone tint/contrast */
+body {
+  background-color: var(--bg-deep);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 4px 4px;
+  filter: hue-rotate(var(--lcd-tint-hue)) contrast(var(--lcd-contrast));
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px dashed var(--line-strong);
+  outline-offset: 2px;
+}
+
+/* Hidden elements */
+.is-hidden {
+  display: none !important;
+}
+
+/* Main centered handset shell */
+.shell {
+  width: min(920px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(86px, calc(env(safe-area-inset-bottom) + 74px))
+    max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── SmarterPhone Top LCD Status Bar ─────────────────────────────────── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+  flex-wrap: wrap;
+}
+
+.status-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--accent-ink);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-family: var(--font-lcd);
+  font-size: 14px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.status-bar__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-alt);
+  font-family: var(--font-lcd);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+.status-chip.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.status-chip__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--led-on);
+  border-radius: 1px;
+}
+
+.status-chip.is-ff .status-chip__dot {
+  background: var(--led-ff);
+}
+
+.status-clock {
+  font-family: var(--font-lcd);
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding-left: 4px;
+  min-width: 56px;
+  text-align: right;
+}
+
+/* ─── Primary Navigation (Tab Pill Glide) ──────────────────────────────── */
+.nav-tabs {
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.nav-tabs .pill-item {
+  min-height: 36px;
+  font-size: 10px;
+}
+
+@media (max-width: 480px) {
+  .nav-tabs .pill-item {
+    font-size: 9px;
+    padding: 7px 4px;
+    gap: 4px;
+  }
+  .nav-tabs .pill-item svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* ─── View Panels ──────────────────────────────────────────────────────── */
+.view-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.view-panel.is-active {
+  display: flex;
+}
+
+.lcd-card {
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+  padding: 12px;
+}
+
+/* ─── Play View (SmarterPhone GBA Handset Screen) ─────────────────────── */
+.cart-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+  flex-wrap: wrap;
+}
+
+.cart-bar__info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cart-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+
+.cart-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.cart-title {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.tag--solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cart-meta {
+  font-family: var(--font-lcd);
+  font-size: 15px;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.cart-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Iconic icon button */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 90ms ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-alt);
+}
+
+.icon-btn:active {
+  transform: translate(1px, 1px);
+}
+
+.icon-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Standard retro button */
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition: background-color 120ms ease, color 120ms ease, transform 80ms ease, box-shadow 80ms ease;
+}
+
+.retro-btn:hover {
+  background: var(--surface-alt);
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.retro-btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.retro-btn--primary:hover {
+  background: var(--ink-soft);
+  color: var(--surface);
+}
+
+.retro-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.retro-btn--sm {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 9px;
+}
+
+/* Screen bezel — authentic GBA 3:2 viewport inside a calm SmarterPhone frame */
+.screen-deck {
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--bezel);
+  padding: 12px 14px 10px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.screen-deck__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--bezel-ink);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 0.09em;
+}
+
+.power-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.power-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--led-on);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.power-led.is-paused {
+  background: #8a8a78;
+}
+
+.power-led.is-ff {
+  background: var(--led-ff);
+}
+
+.power-led.is-rew {
+  background: #67b7dc;
+}
+
+.viewport-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 58vh;
+  margin: 0 auto;
+  background: #10140e;
+  border: 2px solid var(--bezel-rim);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewport-wrap.is-integer #gba-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.viewport-wrap.is-fill #gba-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+#gba-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+  background: #10140e;
+}
+
+/* GBA screen color filters */
+#gba-canvas[data-filter='gba-lcd'] {
+  filter: saturate(0.76) contrast(0.95) brightness(0.96);
+}
+#gba-canvas[data-filter='sage'] {
+  filter: grayscale(1) sepia(0.45) hue-rotate(42deg) saturate(1.15) contrast(1.06);
+}
+#gba-canvas[data-filter='paper'] {
+  filter: grayscale(1) contrast(1.18) brightness(1.02);
+}
+#gba-canvas[data-filter='contrast'] {
+  filter: saturate(1.18) contrast(1.18);
+}
+
+/* Subtle LCD pixel grid overlay */
+.screen-overlay-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 1px, transparent 1px);
+  background-size: 3px 3px;
+  transition: opacity 180ms ease;
+}
+
+.screen-overlay-grid.is-on {
+  opacity: 0.42;
+}
+
+/* Subtle CRT / handheld scanlines overlay */
+.screen-overlay-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.19) 2px,
+    rgba(0, 0, 0, 0.19) 3px
+  );
+  transition: opacity 180ms ease;
+}
+
+.screen-overlay-scan.is-on {
+  opacity: 0.7;
+}
+
+/* OSD badge inside top-left of screen (shows 2X, PAUSED, REWIND, SAVED) */
+.screen-osd {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  padding: 3px 7px;
+  background: rgba(16, 20, 14, 0.86);
+  color: #e7ede0;
+  border: 1px solid rgba(231, 237, 224, 0.45);
+  border-radius: 2px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 140ms ease, transform 160ms ease;
+}
+
+.screen-osd.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drag-and-drop overlay for .gba / .zip */
+.drop-overlay {
+  position: absolute;
+  inset: 6px;
+  z-index: 10;
+  border: 3px dashed #e7ede0;
+  border-radius: 4px;
+  background: rgba(16, 20, 14, 0.88);
+  color: #e7ede0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.screen-deck.is-dragover .drop-overlay {
+  display: flex;
+}
+
+.screen-deck__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--bezel-ink);
+  font-family: var(--font-lcd);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+/* ─── Speed & Emulation Control Strip ─────────────────────────────────── */
+.controls-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.speed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.speed-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.speed-track {
+  grid-template-columns: repeat(7, 1fr);
+  flex: 1;
+  min-width: 280px;
+  max-width: 480px;
+}
+
+.speed-track .pill-item {
+  padding: 5px 6px;
+  font-size: 9px;
+}
+
+.transport-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.transport-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Rewind buffer bar */
+.rewind-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-lcd);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.rewind-meter__bar {
+  width: 56px;
+  height: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.rewind-meter__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ink);
+  transition: width 160ms linear;
+}
+
+/* ─── On-Screen Retro SmarterPhone Keypad ─────────────────────────────── */
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.keypad__shoulders {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pad-shoulder {
+  min-width: 96px;
+  height: 30px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.pad-shoulder.is-pressed,
+.pad-shoulder:active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.keypad__main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Crisp square D-pad */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(3, 42px);
+  gap: 3px;
+  justify-self: start;
+}
+
+.dpad__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.dpad__btn.is-pressed,
+.dpad__btn:active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.dpad__center {
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+}
+
+/* Select / Start center cluster */
+.pad-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pad-meta-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pad-pill {
+  padding: 5px 10px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.pad-pill.is-pressed,
+.pad-pill:active,
+.pad-pill.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+/* A / B action buttons */
+.ab-pad {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: end;
+}
+
+.ab-btn {
+  width: 56px;
+  height: 56px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ab-btn--b {
+  transform: translateY(10px);
+}
+
+.ab-btn--a {
+  transform: translateY(-6px);
+}
+
+.ab-btn span {
+  font-family: var(--font-lcd);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.ab-btn.is-pressed,
+.ab-btn:active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.ab-btn.is-pressed span,
+.ab-btn:active span {
+  color: var(--accent-ink);
+}
+
+.ab-btn--b.is-pressed,
+.ab-btn--b:active {
+  transform: translate(2px, 12px);
+}
+
+.ab-btn--a.is-pressed,
+.ab-btn--a:active {
+  transform: translate(2px, -4px);
+}
+
+@media (max-width: 520px) {
+  .keypad__main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .pad-center {
+    grid-column: 1 / -1;
+    order: 3;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .dpad {
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(3, 38px);
+  }
+  .ab-btn {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ─── Hero Import Callout (with Magnetic button) ──────────────────────── */
+.rom-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rom-banner__copy strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.rom-banner__copy span {
+  color: var(--ink-muted);
+  font-size: 11.5px;
+}
+
+/* ─── Library View ─────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-filter-track {
+  grid-template-columns: repeat(3, auto);
+}
+
+.lib-filter-track .pill-item {
+  padding: 5px 10px;
+  font-size: 9px;
+}
+
+.rom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.rom-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+.rom-card.is-loaded {
+  background: var(--surface-alt);
+}
+
+.rom-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rom-card__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.rom-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.rom-card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+  padding: 7px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  font-family: var(--font-lcd);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.rom-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--ink-muted);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Save States View ─────────────────────────────────────────────────── */
+.saves-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.save-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.save-card__thumb {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #10140e;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.save-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.save-card__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.save-card__title {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.save-card__time {
+  font-family: var(--font-lcd);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.save-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ─── Settings View (SmarterPhone Colorways, LCD Tuning, Controls) ────── */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.settings-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  transition: transform 90ms ease, border-color 140ms ease;
+}
+
+.swatch-btn.is-active {
+  border-color: var(--line-strong);
+  box-shadow: 2px 2px 0 var(--shadow);
+  background: var(--surface-alt);
+}
+
+.swatch-btn__chip {
+  width: 28px;
+  height: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.setting-row__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setting-row__name {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.setting-row__desc {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 0;
+}
+
+.slider-row__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.slider-row__val {
+  font-family: var(--font-lcd);
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+input[type='range'].lcd-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+
+input[type='range'].lcd-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 20px;
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+input[type='range'].lcd-slider::-moz-range-thumb {
+  width: 16px;
+  height: 18px;
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Keybinding grid */
+.keymap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 7px;
+}
+
+.keymap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+}
+
+.keymap-item__name {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+.keymap-item__key {
+  padding: 3px 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  font-family: var(--font-lcd);
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 56px;
+  text-align: center;
+}
+
+.keymap-item__key.is-listening {
+  background: var(--accent);
+  color: var(--accent-ink);
+  animation: led-pulse 520ms steps(2, end) infinite;
+}
+
+/* ─── Toast Notifications ──────────────────────────────────────────────── */
+.toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.lcd-toast {
+  padding: 7px 14px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  box-shadow: 3px 3px 0 var(--shadow);
+  animation: toast-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lcd-toast.is-error {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Footer note */
+.footer-note {
+  text-align: center;
+  font-family: var(--font-lcd);
+  font-size: 14px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  padding-top: 2px;
+}
+
+/* Modal / Rename inline */
+.inline-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(16, 20, 14, 0.52);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.inline-modal.is-open {
+  display: flex;
+}
+
+.inline-modal__card {
+  width: min(380px, 100%);
+  padding: 16px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lcd-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
