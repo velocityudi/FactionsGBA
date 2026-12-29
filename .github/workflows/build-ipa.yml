@@ -2,20 +2,37 @@ name: Build iPad IPA (Unsigned)
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'GitHub-hosted macOS runner label'
+        required: false
+        default: 'macos-15-intel'
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-26-intel
+          - macos-15
+          - macos-26
   push:
     branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-ios-ipa:
-    name: Build FactionsGBA (.ipa)
-    runs-on: macos-latest
+  build-web:
+    name: Build web bundle (Linux)
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -23,8 +40,33 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build web bundle & copy into iOS app
-        run: npm run ios:sync
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Upload built web assets
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 1
+
+  build-ios-ipa:
+    name: Build FactionsGBA (.ipa)
+    needs: build-web
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Clear existing bundled web assets
+        run: rm -rf ios/App/App/public && mkdir -p ios/App/App/public
+
+      - name: Download built web assets
+        uses: actions/download-artifact@v8
+        with:
+          name: web-dist
+          path: ios/App/App/public
 
       - name: Build unsigned iPadOS/iOS app bundle
         working-directory: ios/App
@@ -44,16 +86,21 @@ jobs:
       - name: Package unsigned .ipa
         working-directory: ios/App
         run: |
+          set -euo pipefail
           rm -rf Payload FactionsGBA-unsigned.ipa
           mkdir -p Payload
           APP_PATH=$(find build -name "App.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: App.app bundle not found under build/" >&2
+            exit 1
+          fi
           echo "Found app bundle: $APP_PATH"
           cp -r "$APP_PATH" Payload/
           zip -r -9 FactionsGBA-unsigned.ipa Payload
           ls -lh FactionsGBA-unsigned.ipa
 
       - name: Upload FactionsGBA-unsigned.ipa artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: FactionsGBA-unsigned-ipa
           path: ios/App/FactionsGBA-unsigned.ipa
