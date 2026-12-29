@@ -2,13 +2,26 @@ name: Build iPad IPA (Unsigned)
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'GitHub-hosted macOS runner label'
+        required: false
+        default: 'macos-26-intel'
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-15-intel
+          - macos-26
+          - macos-15
   push:
+    branches: [main, master]
+  pull_request:
     branches: [main, master]
 
 jobs:
   build-ios-ipa:
     name: Build FactionsGBA (.ipa)
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
 
     steps:
       - name: Checkout repository
@@ -44,9 +57,14 @@ jobs:
       - name: Package unsigned .ipa
         working-directory: ios/App
         run: |
+          set -euo pipefail
           rm -rf Payload FactionsGBA-unsigned.ipa
           mkdir -p Payload
           APP_PATH=$(find build -name "App.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: App.app bundle not found under build/" >&2
+            exit 1
+          fi
           echo "Found app bundle: $APP_PATH"
           cp -r "$APP_PATH" Payload/
           zip -r -9 FactionsGBA-unsigned.ipa Payload
